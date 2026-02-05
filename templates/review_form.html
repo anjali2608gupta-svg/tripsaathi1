@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rate Your Guide - TripSaathi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='review.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="{{ url_for('tourist_dashboard') }}" class="logo">📍 TripSaathi</a>
+            </div>
+            <div class="nav-right">
+                <span class="user-name">{{ session['full_name'] }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="review-container">
+            
+            <div class="review-box">
+                <h1>⭐ Rate Your Guide</h1>
+                <p class="subtitle">Share your experience with {{ guide_name }}</p>
+
+                <!-- Guide Info -->
+                <div class="guide-mini-info">
+                    <div class="guide-avatar">{{ guide_name[0] }}</div>
+                    <div>
+                        <h3>{{ guide_name }}</h3>
+                        <p>Tour Date: {{ tour_date }}</p>
+                    </div>
+                </div>
+
+                <!-- Error/Success Message -->
+                {% if error %}
+                <p class="error-msg">{{ error }}</p>
+                {% endif %}
+
+                <!-- Review Form -->
+                <form method="POST" class="review-form">
+                    
+                    <!-- Star Rating -->
+                    <div class="rating-section">
+                        <label>Your Rating *</label>
+                        <div class="stars-container">
+                            <input type="radio" name="rating" value="5" id="star5" required>
+                            <label for="star5" class="star">★</label>
+                            
+                            <input type="radio" name="rating" value="4" id="star4">
+                            <label for="star4" class="star">★</label>
+                            
+                            <input type="radio" name="rating" value="3" id="star3">
+                            <label for="star3" class="star">★</label>
+                            
+                            <input type="radio" name="rating" value="2" id="star2">
+                            <label for="star2" class="star">★</label>
+                            
+                            <input type="radio" name="rating" value="1" id="star1">
+                            <label for="star1" class="star">★</label>
+                        </div>
+                        <p class="rating-text">Click on stars to rate (5 = Excellent, 1 = Poor)</p>
+                    </div>
+
+                    <!-- Written Review -->
+                    <div class="form-group">
+                        <label>Share Your Experience *</label>
+                        <textarea 
+                            name="review_text" 
+                            rows="6" 
+                            placeholder="Tell us about your tour experience... What did you like? What could be improved?"
+                            minlength="10"
+                            maxlength="500"
+                            required></textarea>
+                        <p class="char-count"><span id="char-count">0</span>/500 characters</p>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn">Submit Review</button>
+
+                    <!-- Skip Link -->
+                    <a href="{{ url_for('tourist_bookings') }}" class="skip-link">Skip for now</a>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 TripSaathi. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Interactive Stars & Character Count -->
+    <script>
+        // Star rating hover effect
+        const stars = document.querySelectorAll('.star');
+        const ratingInputs = document.querySelectorAll('input[name="rating"]');
+        
+        stars.forEach((star, index) => {
+            star.addEventListener('mouseenter', () => {
+                highlightStars(stars.length - index);
+            });
+            
+            star.addEventListener('click', () => {
+                const rating = stars.length - index;
+                updateRatingText(rating);
+            });
+        });
+        
+        document.querySelector('.stars-container').addEventListener('mouseleave', () => {
+            const checkedRating = document.querySelector('input[name="rating"]:checked');
+            if (checkedRating) {
+                highlightStars(parseInt(checkedRating.value));
+            } else {
+                highlightStars(0);
+            }
+        });
+        
+        function highlightStars(count) {
+            stars.forEach((star, index) => {
+                if (index < count) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+        
+        function updateRatingText(rating) {
+            const ratingText = document.querySelector('.rating-text');
+            const messages = {
+                5: 'Excellent! ⭐⭐⭐⭐⭐',
+                4: 'Very Good! ⭐⭐⭐⭐',
+                3: 'Good! ⭐⭐⭐',
+                2: 'Fair ⭐⭐',
+                1: 'Poor ⭐'
+            };
+            ratingText.textContent = messages[rating];
+        }
+        
+        // Character counter
+        const textarea = document.querySelector('textarea[name="review_text"]');
+        const charCount = document.getElementById('char-count');
+        
+        textarea.addEventListener('input', () => {
+            const length = textarea.value.length;
+            charCount.textContent = length;
+            
+            if (length > 450) {
+                charCount.style.color = '#f44336';
+            } else {
+                charCount.style.color = '#666';
+            }
+        });
+    </script>
+</body>
+</html>

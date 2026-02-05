@@ -1,0 +1,261 @@
+/* Bookings Count */
+.bookings-count {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.bookings-count p {
+    color: #667eea;
+    font-size: 16px;
+}
+
+.bookings-count strong {
+    font-size: 18px;
+}
+
+/* Bookings Grid */
+.bookings-grid {
+    display: grid;
+    gap: 25px;
+}
+
+/* Booking Card */
+.booking-card {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Booking Header */
+.booking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+    margin-bottom: 20px;
+}
+
+.booking-header h3 {
+    color: #333;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.booking-date {
+    color: #999;
+    font-size: 13px;
+}
+
+/* Status Badge */
+.status-badge {
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.status-confirmed {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-cancelled {
+    background: #ffebee;
+    color: #c62828;
+}
+
+/* Booking Section */
+.booking-section {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.booking-section:last-of-type {
+    border-bottom: none;
+}
+
+.booking-section h4 {
+    color: #667eea;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+/* Info Grid */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.info-item .label {
+    color: #666;
+    font-weight: 500;
+}
+
+.info-item .value {
+    color: #333;
+}
+
+.info-item .icon {
+    font-size: 16px;
+}
+
+/* Payment Status */
+.payment-completed {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.payment-pending {
+    color: #FF9800;
+    font-weight: bold;
+}
+
+/* Message */
+.message {
+    background: #f9f9f9;
+    padding: 12px;
+    border-radius: 5px;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Booking Actions */
+.booking-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.booking-actions .action-btn {
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    font-size: 13px;
+    color: white;
+    transition: all 0.2s ease;
+}
+
+.action-btn.accept {
+    background: #4CAF50;
+}
+
+.action-btn.accept:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+}
+
+.action-btn.reject {
+    background: #f44336;
+}
+
+.action-btn.reject:hover {
+    background: #da190b;
+    transform: translateY(-2px);
+}
+
+.action-btn.call {
+    background: #2196F3;
+}
+
+.action-btn.call:hover {
+    background: #0b7dda;
+}
+
+.action-btn.whatsapp {
+    background: #25D366;
+}
+
+.action-btn.whatsapp:hover {
+    background: #20ba5a;
+}
+
+.action-btn.email {
+    background: #FF9800;
+}
+
+.action-btn.email:hover {
+    background: #e68900;
+}
+
+.action-btn:hover {
+    opacity: 0.9;
+}
+
+/* No Bookings */
+.no-bookings {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 10px;
+}
+
+.empty-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+}
+
+.no-bookings h2 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.no-bookings p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.back-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-btn:hover {
+    background: linear-gradient(135deg, #764ba2, #667eea);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .booking-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .booking-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}

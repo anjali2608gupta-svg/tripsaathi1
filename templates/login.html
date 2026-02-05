@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - TripSaathi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="login-box">
+            
+            <!-- Logo -->
+            <div class="logo">📍</div>
+            
+            <!-- Brand Name -->
+            <h1>TripSaathi</h1>
+            
+            <!-- Login Heading -->
+            <h2>Login</h2>
+            
+            <!-- Login Form -->
+            <form method="POST">
+                
+                <!-- Username or Email with Icon -->
+                <div class="input-group">
+                    <span class="icon">👤</span>
+                    <input type="text" name="user_input" placeholder="Username or Email" required>
+                </div>
+                
+                <!-- Password with Icon -->
+                <div class="input-group">
+                    <span class="icon">🔒</span>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                
+               
+                
+                <!-- Login Button -->
+                <button type="submit">Login</button>
+                
+                <!-- Register Link -->
+                <p class="register">
+                    Don't have an account? <a href="/signup">Register</a>
+                </p>
+                
+            </form>
+        </div>
+    </div>
+</body>
+</html>

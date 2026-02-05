@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TripSaathi - Your Travel Companion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="logo">🌍 TripSaathi</h1>
+            <p class="tagline">Your Perfect Travel Companion</p>
+            <p class="description">
+                <p class="description">
+    Connect with local guides - students, residents, travel enthusiasts - 
+    who know the hidden gems of every city. Experience authentic travel with 
+    trusted guides who make your journey unforgettable.
+</p>
+            </p>
+            <a href="{{ url_for('login') }}" class="cta-button">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-container">
+            <h2 class="section-title">Why Choose TripSaathi?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧳</div>
+                    <h3 class="feature-title">For Tourists</h3>
+                    <p class="feature-text">
+                        Find verified local guides in any city. Get personalized tours from people who truly know the place.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓🧍</div>
+                    <h3 class="feature-title">For Students and local guides </h3>
+                    <p class="feature-text">
+                        Become a guide and earn while sharing your city's culture. Flexible hours, great experience!
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">Safe & Secure</h3>
+                    <p class="feature-text">
+                        Verified profiles, secure bookings, and trusted community. Your safety is our priority.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="features-container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Sign Up</h3>
+                    <p class="step-text">Create your account as a Tourist or Guide in minutes</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Connect</h3>
+                    <p class="step-text">Browse local guides or wait for tourists to find you</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Explore</h3>
+                    <p class="step-text">Start your journey with the perfect travel companion</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 TripSaathi. All rights reserved.</p>
+        <p>Connecting Travelers with Local Guides</p>
+    </footer>
+</body>
+</html>

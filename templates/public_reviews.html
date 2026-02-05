@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guide Reviews - TripSaathi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <style>
+        /* Reviews Page Styles */
+        .reviews-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            color: #2c3e50;
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .page-header .guide-name {
+            color: #7f8c8d;
+            font-size: 18px;
+        }
+
+        .stats-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .stats-box h2 {
+            font-size: 48px;
+            color: #f39c12;
+            margin: 0;
+        }
+
+        .stats-box .stars {
+            font-size: 28px;
+            margin: 10px 0;
+        }
+
+        .stats-box p {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+
+        .star {
+            color: #ddd;
+        }
+
+        .star.filled {
+            color: #f39c12;
+        }
+
+        .review-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .tourist-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .tourist-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .tourist-details h3 {
+            margin: 0;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+
+        .tourist-details .date {
+            color: #95a5a6;
+            font-size: 14px;
+            margin-top: 3px;
+        }
+
+        .review-stars {
+            font-size: 20px;
+        }
+
+        .review-text {
+            color: #34495e;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .review-footer {
+            color: #95a5a6;
+            font-size: 14px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .no-reviews {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .no-reviews .icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .no-reviews h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .no-reviews p {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .review-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="{{ url_for('guides_list') }}" class="logo">📍 TripSaathi</a>
+            </div>
+            <div class="nav-right">
+                <span class="user-name">{{ session['full_name'] }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="reviews-container">
+            
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>⭐ Reviews</h1>
+                <p class="guide-name">{{ guide.full_name }} - {{ guide.city }}</p>
+            </div>
+
+            <!-- Overall Rating Stats -->
+            {% if total_reviews > 0 %}
+            <div class="stats-box">
+                <h2>{{ average_rating }}</h2>
+                <div class="stars">
+                    {% for i in range(5) %}
+                        {% if i < average_rating|int %}
+                            <span class="star filled">★</span>
+                        {% else %}
+                            <span class="star">★</span>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <p>Based on {{ total_reviews }} {{ 'review' if total_reviews == 1 else 'reviews' }}</p>
+            </div>
+            {% endif %}
+
+            <!-- Reviews List -->
+            {% if reviews and reviews|length > 0 %}
+                {% for review in reviews %}
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="tourist-info">
+                            <div class="tourist-avatar">
+                                {{ review.tourist_name[0]|upper if review.tourist_name else '?' }}
+                            </div>
+                            <div class="tourist-details">
+                                <h3>{{ review.tourist_name or 'Anonymous' }}</h3>
+                                <div class="date">
+                                    {% if review.created_at %}
+                                        {{ review.created_at.strftime('%d %B %Y') }}
+                                    {% else %}
+                                        Date not available
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-stars">
+                            {% for i in range(5) %}
+                                {% if i < review.rating %}
+                                    <span class="star filled">★</span>
+                                {% else %}
+                                    <span class="star">★</span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div class="review-text">
+                        <p>{{ review.review_text or 'No review text provided.' }}</p>
+                    </div>
+                    
+                    {% if review.booking_date %}
+                    <div class="review-footer">
+                        📅 Tour Date: {{ review.booking_date }}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+            {% else %}
+                <!-- No Reviews State -->
+                <div class="no-reviews">
+                    <div class="icon">⭐</div>
+                    <h2>No Reviews Yet</h2>
+                    <p>This guide hasn't received any reviews yet.<br>Be the first to book and review!</p>
+                    <a href="{{ url_for('guides_list') }}" class="btn-back">Back to Guides</a>
+                </div>
+            {% endif %}
+
+            <br>
+            <center>
+                <a href="{{ url_for('guides_list') }}" class="btn-back">← Back to All Guides</a>
+            </center>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 TripSaathi. All rights reserved.</p>
+    </footer>
+</body>
+</html>

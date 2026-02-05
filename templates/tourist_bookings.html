@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings - TripSaathi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='bookings.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="{{ url_for('tourist_dashboard') }}" class="logo">📍 TripSaathi</a>
+            </div>
+            <div class="nav-right">
+                <span class="user-name">{{ session['full_name'] }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        
+        <!-- Header -->
+        <div class="header-section">
+            <h1>📅 My Bookings</h1>
+            <p class="subtitle">View and manage your tour bookings</p>
+        </div>
+
+        <!-- Bookings Count -->
+        <div class="bookings-count">
+            <p>Total Bookings: <strong>{{ bookings|length }}</strong></p>
+        </div>
+
+        <!-- Bookings List -->
+        {% if bookings %}
+        <div class="bookings-grid">
+            {% for booking in bookings %}
+            <div class="booking-card">
+                
+                <!-- Booking Header -->
+                <div class="booking-header">
+                    <div>
+                        <h3>Booking #{{ booking.id }}</h3>
+                        <span class="booking-date">Booked on: {{ booking.created_at.strftime('%d %b %Y') }}</span>
+                    </div>
+                    <span class="status-badge status-{{ booking.booking_status }}">
+                        {{ booking.booking_status }}
+                    </span>
+                </div>
+
+                <!-- Guide Info -->
+                <div class="booking-section">
+                    <h4>Guide Details</h4>
+                    <div class="guide-mini-card">
+                        <div class="mini-avatar">{{ booking.guide_name[0] }}</div>
+                        <div class="guide-info-mini">
+                            <h5>{{ booking.guide_name }}</h5>
+                            <p>{{ booking.guide_city }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour Details -->
+                <div class="booking-section">
+                    <h4>Tour Details</h4>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="icon">📅</span>
+                            <span class="value">{{ booking.booking_date }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="icon">👥</span>
+                            <span class="value">{{ booking.num_people }} people</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="icon">🗺️</span>
+                            <span class="value">{{ booking.tour_type }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="icon">💰</span>
+                            <span class="value">₹{{ booking.amount }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment & Status Info -->
+                <div class="booking-section">
+                    <h4>Payment & Status</h4>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">Payment:</span>
+                            <span class="value payment-{{ booking.payment_status }}">{{ booking.payment_status }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Method:</span>
+                            <span class="value">{{ booking.payment_method }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="booking-actions">
+                    
+                    {% if booking.booking_status == 'confirmed' %}
+                    <!-- Rate Guide Button (if tour completed) -->
+                    <a href="{{ url_for('review_form', booking_id=booking.id) }}" class="action-btn rate-btn">
+                        ⭐ Rate Guide
+                    </a>
+                    
+                    <!-- Contact Guide -->
+                    <a href="tel:{{ booking.guide_phone }}" class="action-btn call">
+                        📞 Call Guide
+                    </a>
+                    <a href="https://wa.me/91{{ booking.guide_phone }}" class="action-btn whatsapp" target="_blank">
+                        💬 WhatsApp
+                    </a>
+                    
+                    {% elif booking.booking_status == 'pending' %}
+                    <!-- Cancel for Pending (Free) -->
+                    <a href="{{ url_for('cancel_booking_tourist', booking_id=booking.id) }}" 
+                       class="action-btn cancel-free"
+                       onclick="return confirm('Cancel this booking? No charges will be applied.')">
+                        ❌ Cancel Booking (Free)
+                    </a>
+                    {% endif %}
+                </div>
+
+                <!-- Cancellation Info -->
+                {% if booking.booking_status == 'cancelled' %}
+                <div class="cancellation-info">
+                    <p>⚠️ This booking was cancelled</p>
+                    {% if booking.cancelled_by %}
+                    <p class="small-text">Cancelled by: {{ booking.cancelled_by }}</p>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+            </div>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <!-- No Bookings -->
+        <div class="no-bookings">
+            <div class="empty-icon">📅</div>
+            <h2>No Bookings Yet</h2>
+            <p>You haven't booked any tours yet. Start exploring and book your first guide!</p>
+            <a href="{{ url_for('guides_list') }}" class="back-btn">Find Guides</a>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 TripSaathi. All rights reserved.</p>
+    </footer>
+
+    <style>
+        /* Guide Mini Card */
+        .guide-mini-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .mini-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .guide-info-mini h5 {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 3px;
+        }
+
+        .guide-info-mini p {
+            color: #999;
+            font-size: 13px;
+        }
+
+        /* Cancel Buttons */
+        .action-btn.cancel-free {
+            background: #FF9800;
+        }
+
+        .action-btn.cancel-free:hover {
+            background: #e68900;
+        }
+
+        .action-btn.cancel-charged {
+            background: #f44336;
+        }
+
+        .action-btn.cancel-charged:hover {
+            background: #da190b;
+        }
+        
+        /* Rate Button */
+        .action-btn.rate-btn {
+            background: #FFD700;
+            color: #333;
+        }
+        
+        .action-btn.rate-btn:hover {
+            background: #FFC700;
+        }
+
+        /* Cancellation Info */
+        .cancellation-info {
+            background: #ffebee;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .cancellation-info p {
+            color: #c62828;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .small-text {
+            font-size: 12px !important;
+            color: #999 !important;
+        }
+    </style>
+</body>
+</html>

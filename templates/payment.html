@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment - TripSaathi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='booking.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <span class="logo">📍 TripSaathi</span>
+            </div>
+            <div class="nav-right">
+                <span class="user-name">{{ session['full_name'] }}</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="payment-container">
+            
+            <div class="payment-box">
+                <h2>💳 Payment</h2>
+
+                <!-- Booking Summary -->
+                <div class="summary-box">
+                    <h3>Booking Summary</h3>
+                    <div class="summary-item">
+                        <span>Guide:</span>
+                        <span>{{ booking.guide_name }}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Date:</span>
+                        <span>{{ booking.booking_date }}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>People:</span>
+                        <span>{{ booking.num_people }}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Tour Type:</span>
+                        <span>{{ booking.tour_type }}</span>
+                    </div>
+                    <div class="summary-item total">
+                        <span>Total Amount:</span>
+                        <span>₹{{ booking.amount }}</span>
+                    </div>
+                </div>
+
+                <!-- Payment Form -->
+                <form method="POST" class="payment-form">
+                    
+                    <h3>Select Payment Method</h3>
+
+                    <!-- Payment Options -->
+                    <div class="payment-options">
+                        
+                        <label class="payment-option">
+                            <input type="radio" name="payment_method" value="UPI" checked>
+                            <div class="option-content">
+                                <span class="option-icon">📱</span>
+                                <span class="option-text">UPI</span>
+                            </div>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment_method" value="Credit Card">
+                            <div class="option-content">
+                                <span class="option-icon">💳</span>
+                                <span class="option-text">Credit/Debit Card</span>
+                            </div>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment_method" value="Net Banking">
+                            <div class="option-content">
+                                <span class="option-icon">🏦</span>
+                                <span class="option-text">Net Banking</span>
+                            </div>
+                        </label>
+
+                    </div>
+
+                    <!-- Dummy Note -->
+                    <div class="demo-note">
+                        <p>🎭 <strong>Demo Mode:</strong> This is a dummy payment. No real transaction will occur.</p>
+                    </div>
+
+                    <!-- Pay Button -->
+                    <button type="submit" class="pay-btn">Pay ₹{{ booking.amount }}</button>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 TripSaathi. All rights reserved.</p>
+    </footer>
+
+    <style>
+        .payment-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .payment-box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .payment-box h2 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .summary-box {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .summary-box h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-item.total {
+            border-top: 2px solid #ddd;
+            margin-top: 10px;
+            padding-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .payment-form h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .payment-options {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .payment-option {
+            display: block;
+            cursor: pointer;
+        }
+
+        .payment-option input[type="radio"] {
+            display: none;
+        }
+
+        .option-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option input[type="radio"]:checked + .option-content {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option-icon {
+            font-size: 28px;
+        }
+
+        .option-text {
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .demo-note {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .demo-note p {
+            color: #856404;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .pay-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .pay-btn:hover {
+            background: linear-gradient(135deg, #45a049, #4CAF50);
+        }
+    </style>
+</body>
+</html>

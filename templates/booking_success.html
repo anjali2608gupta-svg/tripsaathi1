@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Confirmed - TripSaathi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='booking.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="{{ url_for('tourist_dashboard') }}" class="logo">📍 TripSaathi</a>
+            </div>
+            <div class="nav-right">
+                <span class="user-name">{{ session['full_name'] }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="success-container">
+            
+            <div class="success-box">
+                
+                <!-- Success Icon -->
+                <div class="success-icon">✅</div>
+
+                <h1>Booking Confirmed!</h1>
+                <p class="success-message">Your tour has been successfully booked</p>
+
+                <!-- Booking Details -->
+                <div class="booking-details">
+                    <h3>Booking Details</h3>
+                    
+                    <div class="detail-row">
+                        <span class="label">Booking ID:</span>
+                        <span class="value">#{{ booking.id }}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="label">Guide Name:</span>
+                        <span class="value">{{ booking.guide_name }}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="label">Tour Date:</span>
+                        <span class="value">{{ booking.booking_date }}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="label">Number of People:</span>
+                        <span class="value">{{ booking.num_people }}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="label">Tour Type:</span>
+                        <span class="value">{{ booking.tour_type }}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="label">Amount Paid:</span>
+                        <span class="value">₹{{ booking.amount }}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="label">Payment Method:</span>
+                        <span class="value">{{ booking.payment_method }}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="label">Status:</span>
+                        <span class="value status-confirmed">Confirmed</span>
+                    </div>
+                </div>
+
+                <!-- Guide Contact Info -->
+                <div class="guide-contact">
+                    <h3>Guide Contact Details</h3>
+                    <p>You can reach out to your guide:</p>
+                    
+                    <div class="contact-buttons">
+                        <a href="tel:{{ guide_phone }}" class="contact-btn call">
+                            📞 Call Guide
+                        </a>
+                        <a href="https://wa.me/91{{ guide_phone }}" class="contact-btn whatsapp" target="_blank">
+                            💬 WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Next Steps -->
+                <div class="next-steps">
+                    <h3>What's Next?</h3>
+                    <ul>
+                        <li>📧 You will receive a confirmation email shortly</li>
+                        <li>📱 The guide will contact you before the tour date</li>
+                        <li>🗺️ Prepare for an amazing local experience!</li>
+                    </ul>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <a href="{{ url_for('tourist_dashboard') }}" class="btn-primary">
+                        Back to Dashboard
+                    </a>
+                    <a href="{{ url_for('guides_list') }}" class="btn-secondary">
+                        Book Another Guide
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 TripSaathi. All rights reserved.</p>
+    </footer>
+
+    <style>
+        .success-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .success-box {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .success-box h1 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .success-message {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .booking-details,
+        .guide-contact,
+        .next-steps {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .booking-details h3,
+        .guide-contact h3,
+        .next-steps h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-row .label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .detail-row .value {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .status-confirmed {
+            color: #4CAF50;
+        }
+
+        .guide-contact p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .contact-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .contact-btn {
+            padding: 12px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+            color: white;
+        }
+
+        .contact-btn.call {
+            background: #4CAF50;
+        }
+
+        .contact-btn.whatsapp {
+            background: #25D366;
+        }
+
+        .next-steps ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .next-steps li {
+            padding: 10px 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            padding: 14px 20px;
+            border-radius: 5px;
+        }

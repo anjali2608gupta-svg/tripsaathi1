@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Profile - TripSaathi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <style>
+        .edit-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .edit-box {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .edit-box h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .edit-box .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            cursor: pointer;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-save {
+            flex: 1;
+            padding: 14px 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            flex: 1;
+            padding: 14px 30px;
+            background: #f0f0f0;
+            color: #333;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: background 0.2s;
+        }
+
+        .btn-cancel:hover {
+            background: #e0e0e0;
+        }
+
+        @media (max-width: 768px) {
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="{{ url_for('guide_dashboard') }}" class="logo">📍 TripSaathi</a>
+            </div>
+            <div class="nav-right">
+                <span class="user-name">{{ session['full_name'] }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="edit-container">
+            <div class="edit-box">
+                <h2>✏️ Edit Profile</h2>
+                <p class="subtitle">Update your guide information</p>
+
+                <form method="POST">
+                    
+                    <!-- Phone -->
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" name="phone" 
+                               value="{{ profile.phone if profile else '' }}" 
+                               pattern="[0-9]{10}" 
+                               maxlength="10"
+                               placeholder="10 digit number" 
+                               required>
+                    </div>
+
+                    <!-- City -->
+                    <div class="form-group">
+                        <label>City *</label>
+                        <select name="city" required>
+                            <option value="">Select City</option>
+                            <option value="Ahmedabad" {% if profile and profile.city == 'Ahmedabad' %}selected{% endif %}>Ahmedabad</option>
+                            <option value="Surat" {% if profile and profile.city == 'Surat' %}selected{% endif %}>Surat</option>
+                            <option value="Vadodara" {% if profile and profile.city == 'Vadodara' %}selected{% endif %}>Vadodara</option>
+                            <option value="Rajkot" {% if profile and profile.city == 'Rajkot' %}selected{% endif %}>Rajkot</option>
+                            <option value="Mumbai" {% if profile and profile.city == 'Mumbai' %}selected{% endif %}>Mumbai</option>
+                            <option value="Pune" {% if profile and profile.city == 'Pune' %}selected{% endif %}>Pune</option>
+                            <option value="Delhi" {% if profile and profile.city == 'Delhi' %}selected{% endif %}>Delhi</option>
+                            <option value="Bangalore" {% if profile and profile.city == 'Bangalore' %}selected{% endif %}>Bangalore</option>
+                            <option value="Jaipur" {% if profile and profile.city == 'Jaipur' %}selected{% endif %}>Jaipur</option>
+                            <option value="Udaipur" {% if profile and profile.city == 'Udaipur' %}selected{% endif %}>Udaipur</option>
+                            <option value="Goa" {% if profile and profile.city == 'Goa' %}selected{% endif %}>Goa</option>
+                            <option value="Kerala" {% if profile and profile.city == 'Kerala' %}selected{% endif %}>Kerala</option>
+                        </select>
+                    </div>
+
+                    <!-- Languages -->
+                    <div class="form-group">
+                        <label>Languages Known *</label>
+                        <div class="checkbox-group">
+                            {% set current_languages = profile.languages.split(', ') if profile and profile.languages else [] %}
+                            <label>
+                                <input type="checkbox" name="languages" value="Hindi" 
+                                       {% if 'Hindi' in current_languages %}checked{% endif %}> Hindi
+                            </label>
+                            <label>
+                                <input type="checkbox" name="languages" value="English" 
+                                       {% if 'English' in current_languages %}checked{% endif %}> English
+                            </label>
+                            <label>
+                                <input type="checkbox" name="languages" value="Gujarati" 
+                                       {% if 'Gujarati' in current_languages %}checked{% endif %}> Gujarati
+                            </label>
+                            <label>
+                                <input type="checkbox" name="languages" value="Marathi" 
+                                       {% if 'Marathi' in current_languages %}checked{% endif %}> Marathi
+                            </label>
+                            <label>
+                                <input type="checkbox" name="languages" value="Tamil" 
+                                       {% if 'Tamil' in current_languages %}checked{% endif %}> Tamil
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="form-group">
+                        <label>Experience *</label>
+                        <select name="experience" required>
+                            <option value="">Select Experience</option>
+                            <option value="Fresher" {% if profile and profile.experience == 'Fresher' %}selected{% endif %}>Fresher</option>
+                            <option value="Less than 1 year" {% if profile and profile.experience == 'Less than 1 year' %}selected{% endif %}>Less than 1 year</option>
+                            <option value="1-2 years" {% if profile and profile.experience == '1-2 years' %}selected{% endif %}>1-2 years</option>
+                            <option value="2-5 years" {% if profile and profile.experience == '2-5 years' %}selected{% endif %}>2-5 years</option>
+                            <option value="5+ years" {% if profile and profile.experience == '5+ years' %}selected{% endif %}>5+ years</option>
+                        </select>
+                    </div>
+
+                    <!-- Bio -->
+                    <div class="form-group">
+                        <label>About Yourself</label>
+                        <textarea name="bio" rows="4" placeholder="Tell tourists about yourself...">{{ profile.bio if profile else '' }}</textarea>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="form-group">
+                        <label>Tour Price (Per Person in ₹) *</label>
+                        <input type="number" name="price_per_person" 
+                               value="{{ profile.price_per_person if profile else '500' }}"
+                               min="100" max="10000" 
+                               placeholder="e.g., 500" 
+                               required>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="btn-group">
+                        <button type="submit" class="btn-save">💾 Save Changes</button>
+                        <a href="{{ url_for('guide_dashboard') }}" class="btn-cancel">❌ Cancel</a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 TripSaathi. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings - TripSaathi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='bookings.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="{{ url_for('guide_dashboard') }}" class="logo">📍 TripSaathi</a>
+            </div>
+            <div class="nav-right">
+                <span class="user-name">{{ session['full_name'] }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        
+        <!-- Header -->
+        <div class="header-section">
+            <h1>📅 My Bookings</h1>
+            <p class="subtitle">Manage your tour bookings and requests</p>
+        </div>
+
+        <!-- Bookings Count -->
+        <div class="bookings-count">
+            <p>Total Bookings: <strong>{{ bookings|length }}</strong></p>
+        </div>
+
+        <!-- Bookings List -->
+        {% if bookings %}
+        <div class="bookings-grid">
+            {% for booking in bookings %}
+            <div class="booking-card">
+                
+                <!-- Booking Header -->
+                <div class="booking-header">
+                    <div>
+                        <h3>Booking #{{ booking.id }}</h3>
+                        <span class="booking-date">{{ booking.created_at.strftime('%d %b %Y') }}</span>
+                    </div>
+                    <span class="status-badge status-{{ booking.booking_status }}">
+                        {{ booking.booking_status }}
+                    </span>
+                </div>
+
+                <!-- Tourist Info -->
+                <div class="booking-section">
+                    <h4>Tourist Details</h4>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">Name:</span>
+                            <span class="value">{{ booking.tourist_name }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Email:</span>
+                            <span class="value">{{ booking.tourist_email }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Phone:</span>
+                            <span class="value">{{ booking.tourist_phone }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour Details -->
+                <div class="booking-section">
+                    <h4>Tour Details</h4>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="icon">📅</span>
+                            <span class="value">{{ booking.booking_date }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="icon">👥</span>
+                            <span class="value">{{ booking.num_people }} people</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="icon">🗺️</span>
+                            <span class="value">{{ booking.tour_type }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="icon">💰</span>
+                            <span class="value">₹{{ booking.amount }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Special Requirements -->
+                {% if booking.message %}
+                <div class="booking-section">
+                    <h4>Special Requirements</h4>
+                    <p class="message">{{ booking.message }}</p>
+                </div>
+                {% endif %}
+
+                <!-- Payment Info -->
+                <div class="booking-section">
+                    <h4>Payment Details</h4>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">Method:</span>
+                            <span class="value">{{ booking.payment_method or 'N/A' }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Status:</span>
+                            <span class="value payment-{{ booking.payment_status }}">{{ booking.payment_status }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Tourist Actions -->
+                <div class="booking-actions">
+                    
+                    {% if booking.booking_status == 'pending' %}
+                    <!-- Accept/Reject Buttons (Only for Pending) -->
+                    <a href="{{ url_for('update_booking_status', booking_id=booking.id, action='accept') }}" 
+                       class="action-btn accept"
+                       onclick="return confirm('Accept this booking?')">
+                        ✅ Accept
+                    </a>
+                    <a href="{{ url_for('update_booking_status', booking_id=booking.id, action='reject') }}" 
+                       class="action-btn reject"
+                       onclick="return confirm('Reject this booking?')">
+                        ❌ Reject
+                    </a>
+                    {% endif %}
+
+                    <!-- Contact Buttons -->
+                    <a href="tel:{{ booking.tourist_phone }}" class="action-btn call">
+                        📞 Call
+                    </a>
+                    <a href="https://wa.me/91{{ booking.tourist_phone }}" class="action-btn whatsapp" target="_blank">
+                        💬 WhatsApp
+                    </a>
+                    
+                    {% if booking.booking_status != 'pending' %}
+                    <a href="mailto:{{ booking.tourist_email }}" class="action-btn email">
+                        📧 Email
+                    </a>
+                    {% endif %}
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <!-- No Bookings -->
+        <div class="no-bookings">
+            <div class="empty-icon">📅</div>
+            <h2>No Bookings Yet</h2>
+            <p>You don't have any bookings at the moment. Tourists will be able to book tours with you!</p>
+            <a href="{{ url_for('guide_dashboard') }}" class="back-btn">Back to Dashboard</a>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 TripSaathi. All rights reserved.</p>
+    </footer>
+</body>
+</html>

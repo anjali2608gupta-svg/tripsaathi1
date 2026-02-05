@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Guide - TripSaathi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='booking.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="{{ url_for('tourist_dashboard') }}" class="logo">📍 TripSaathi</a>
+            </div>
+            <div class="nav-right">
+                <span class="user-name">{{ session['full_name'] }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="booking-container">
+            
+            <!-- Left Side - Guide Info -->
+            <div class="guide-summary">
+                <h2>Guide Details</h2>
+                
+                <div class="guide-avatar-big">
+                    {{ guide.full_name[0] }}
+                </div>
+
+                <h3>{{ guide.full_name }}</h3>
+
+                <div class="guide-details">
+                    <div class="detail-item">
+                        <span class="icon">📍</span>
+                        <span>{{ guide.city }}</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="icon">💬</span>
+                        <span>{{ guide.languages }}</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="icon">⭐</span>
+                        <span>{{ guide.experience }}</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="icon">⭐</span>
+                        <span>Rating: {{ guide.rating }}/5.0</span>
+                    </div>
+                </div>
+
+                <div class="price-box">
+                    <p class="price-label">Tour Price (per person)</p>
+                    <p class="price-value">₹500</p>
+                    <p class="price-note">* Final amount will be calculated based on number of people</p>
+                </div>
+            </div>
+
+            <!-- Right Side - Booking Form -->
+            <div class="booking-form-section">
+                <h2>📅 Book Your Tour</h2>
+
+                {% if error %}
+                <p class="error-msg">{{ error }}</p>
+                {% endif %}
+
+                <form method="POST" class="booking-form">
+                    
+                    <!-- Booking Date -->
+                    <div class="form-group">
+                        <label>Tour Date *</label>
+                        <input type="date" name="booking_date" required min="{{ today }}">
+                    </div>
+
+                    <!-- Number of People -->
+                    <div class="form-group">
+                        <label>Number of People *</label>
+                        <input type="number" name="num_people" id="num_people" min="1" max="20" value="1" required>
+                    </div>
+
+                    <!-- Tour Type -->
+                    <div class="form-group">
+                        <label>Tour Type *</label>
+                        <select name="tour_type" required>
+                            <option value="">Select Tour Type</option>
+                            <option value="City Tour">City Tour</option>
+                            <option value="Heritage Tour">Heritage Tour</option>
+                            <option value="Food Tour">Food Tour</option>
+                            <option value="Shopping Tour">Shopping Tour</option>
+                            <option value="Adventure Tour">Adventure Tour</option>
+                            <option value="Custom Tour">Custom Tour</option>
+                        </select>
+                    </div>
+
+                    <!-- Special Requirements -->
+                    <div class="form-group">
+                        <label>Special Requirements (Optional)</label>
+                        <textarea name="message" rows="3" placeholder="Any specific places you want to visit or special requirements..."></textarea>
+                    </div>
+
+                    <!-- Amount Calculation -->
+                    <div class="amount-box">
+                        <div class="amount-row">
+                            <span>Price per person:</span>
+                            <span>₹500</span>
+                        </div>
+                        <div class="amount-row">
+                            <span>Number of people:</span>
+                            <span id="people-display">1</span>
+                        </div>
+                        <div class="amount-row total">
+                            <span>Total Amount:</span>
+                            <span id="total-amount">₹500</span>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="book-btn">Proceed to Payment</button>
+
+                    <!-- Back Link -->
+                    <a href="{{ url_for('guides_list') }}" class="back-link">← Back to Guides List</a>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 TripSaathi. All rights reserved.</p>
+    </footer>
+
+    <!-- Simple calculation script (very basic, no complex JS) -->
+    <script>
+        const numPeopleInput = document.getElementById('num_people');
+        const peopleDisplay = document.getElementById('people-display');
+        const totalAmount = document.getElementById('total-amount');
+        const pricePerPerson = 500;
+
+        numPeopleInput.addEventListener('input', function() {
+            const numPeople = parseInt(this.value) || 1;
+            peopleDisplay.textContent = numPeople;
+            totalAmount.textContent = '₹' + (pricePerPerson * numPeople);
+        });
+    </script>
+</body>
+</html>

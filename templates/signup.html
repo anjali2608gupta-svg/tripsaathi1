@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup - TripSaathi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='signup.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="signup-box">
+            
+            <!-- Logo -->
+            <div class="logo">📍</div>
+            
+            <!-- Brand Name -->
+            <h1>TripSaathi</h1>
+            
+            <!-- Signup Heading -->
+            <h2>Create Account</h2>
+            
+            <!-- Error/Success Message from Flask -->
+            {% if error %}
+            <p class="error-msg">{{ error }}</p>
+            {% endif %}
+            
+            {% if success %}
+            <p class="success-msg">{{ success }}</p>
+            {% endif %}
+            
+            <!-- Signup Form -->
+            <form method="POST">
+                
+                <!-- Full Name -->
+                <div class="input-group">
+                    <label>Full Name *</label>
+                    <input 
+                        type="text" 
+                        name="full_name" 
+                        placeholder="Enter your full name" 
+                        pattern="[A-Za-z\s]+" 
+                        title="Only letters and spaces allowed"
+                        minlength="3"
+                        maxlength="50"
+                        required>
+                </div>
+                
+                <!-- Username -->
+                <div class="input-group">
+                    <label>Username * (4-20 characters)</label>
+                    <input 
+                        type="text" 
+                        name="username" 
+                        placeholder="Choose a username" 
+                        minlength="4"
+                        maxlength="20"
+                        required>
+                </div>
+                
+                <!-- Email -->
+                <div class="input-group">
+                    <label>Email *</label>
+                    <input 
+                        type="email" 
+                        name="email" 
+                        placeholder="Enter your email" 
+                        pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                        title="Please enter a valid email address"
+                        required>
+                </div>
+                
+                <!-- Phone -->
+                <div class="input-group">
+                    <label>Phone Number * (10 digits only)</label>
+                    <input 
+                        type="tel" 
+                        name="phone" 
+                        placeholder="Enter 10 digit number" 
+                        pattern="[0-9]{10}" 
+                        title="Please enter exactly 10 digits"
+                        maxlength="10"
+                        required>
+                </div>
+                
+                <!-- Password -->
+                <div class="input-group">
+                    <label>Password * (minimum 6 characters)</label>
+                    <input 
+                        type="password" 
+                        name="password" 
+                        placeholder="Create password" 
+                        minlength="6"
+                        maxlength="50"
+                        required>
+                </div>
+                
+                <!-- Confirm Password -->
+                <div class="input-group">
+                    <label>Confirm Password *</label>
+                    <input 
+                        type="password" 
+                        name="confirm_password" 
+                        placeholder="Re-enter password" 
+                        minlength="6"
+                        maxlength="50"
+                        required>
+                </div>
+                
+                <!-- Role Selection -->
+                <div class="input-group">
+                    <label>I am a: *</label>
+                    <div class="role-select">
+                        <label class="radio-label">
+                            <input type="radio" name="role" value="tourist" checked>
+                            Tourist
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="role" value="guide">
+                            Guide
+                        </label>
+                    </div>
+                    <p class="info-text">Note: If you select "Guide", please fill the details below</p>
+                </div>
+                
+                <!-- Divider -->
+                <div class="divider">
+                    <span>Guide Details (For Guides Only)</span>
+                </div>
+                
+                <!-- Guide Fields Container -->
+                <div id="guide-fields">
+                
+                <!-- City -->
+                <div class="input-group">
+                    <label>City</label>
+                    <select name="city" id="city">
+                        <option value="">Select City</option>
+                        <option value="Ahmedabad">Ahmedabad</option>
+                        <option value="Surat">Surat</option>
+                        <option value="Vadodara">Vadodara</option>
+                        <option value="Rajkot">Rajkot</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Jaipur">Jaipur</option>
+                        <option value="Udaipur">Udaipur</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Kerala">Kerala</option>
+                    </select>
+                </div>
+                
+                <!-- Languages -->
+                <div class="input-group">
+                    <label>Languages Known</label>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" name="languages" value="Hindi"> Hindi
+                        </label>
+                        <label>
+                            <input type="checkbox" name="languages" value="English"> English
+                        </label>
+                        <label>
+                            <input type="checkbox" name="languages" value="Gujarati"> Gujarati
+                        </label>
+                        <label>
+                            <input type="checkbox" name="languages" value="Marathi"> Marathi
+                        </label>
+                        <label>
+                            <input type="checkbox" name="languages" value="Tamil"> Tamil
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Experience -->
+                <div class="input-group">
+                    <label>Experience</label>
+                    <select name="experience" id="experience">
+                        <option value="">Select Experience</option>
+                        <option value="Fresher">Fresher</option>
+                        <option value="Less than 1 year">Less than 1 year</option>
+                        <option value="1-2 years">1-2 years</option>
+                        <option value="2-5 years">2-5 years</option>
+                        <option value="5+ years">5+ years</option>
+                    </select>
+                </div>
+                
+                <!-- Bio -->
+                <div class="input-group">
+                    <label>About Yourself</label>
+                    <textarea name="bio" rows="4" placeholder="Tell tourists about yourself..."></textarea>
+                </div>
+
+                <!-- Price Per Person (For Guides) -->
+                <div class="input-group">
+                    <label>Tour Price (Per Person in ₹)</label>
+                    <input 
+                        type="number" 
+                        name="price_per_person" 
+                        placeholder="Enter your price (e.g., 500)" 
+                        min="100"
+                        max="10000">
+                </div>
+                
+                </div>
+                <!-- End Guide Fields Container -->
+                
+                <!-- Register Button -->
+                <button type="submit">Register</button>
+                
+                <!-- Login Link -->
+                <p class="login-link">
+                    Already have an account? <a href="/login">Login</a>
+                </p>
+                
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript for Show/Hide Guide Fields -->
+    <script>
+        // Get all guide fields
+        const guideFields = document.getElementById('guide-fields');
+        const cityField = document.getElementById('city');
+        const experienceField = document.getElementById('experience');
+        const languageCheckboxes = document.querySelectorAll('input[name="languages"]');
+        const bioField = document.querySelector('textarea[name="bio"]');
+        const priceField = document.querySelector('input[name="price_per_person"]');
+        
+        // Get radio buttons
+        const touristRadio = document.querySelector('input[value="tourist"]');
+        const guideRadio = document.querySelector('input[value="guide"]');
+        
+        // Function to show guide fields
+        function showGuideFields() {
+            guideFields.style.display = 'block';
+            cityField.removeAttribute('disabled');
+            experienceField.removeAttribute('disabled');
+            bioField.removeAttribute('disabled');
+            priceField.removeAttribute('disabled');
+            languageCheckboxes.forEach(cb => cb.removeAttribute('disabled'));
+        }
+        
+        // Function to hide guide fields
+        function hideGuideFields() {
+            guideFields.style.display = 'none';
+            cityField.setAttribute('disabled', 'disabled');
+            experienceField.setAttribute('disabled', 'disabled');
+            bioField.setAttribute('disabled', 'disabled');
+            priceField.setAttribute('disabled', 'disabled');
+            languageCheckboxes.forEach(cb => cb.setAttribute('disabled', 'disabled'));
+        }
+        
+        // Add event listeners
+        touristRadio.addEventListener('change', hideGuideFields);
+        guideRadio.addEventListener('change', showGuideFields);
+        
+        // Hide fields by default (tourist selected)
+        hideGuideFields();
+    </script>
+</body>
+</html>

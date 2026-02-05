@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tourist Dashboard - TripSaathi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <span class="logo">📍 TripSaathi</span>
+            </div>
+            <div class="nav-right">
+                <span class="user-name">Welcome, {{ session['full_name'] }}!</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="dashboard-box">
+            
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <h1>🧳 Tourist Dashboard</h1>
+                <p class="subtitle">Discover local guides and explore new places</p>
+            </div>
+
+            <!-- User Info Card -->
+            <div class="info-card">
+                <h3>Your Account Details</h3>
+                <div class="info-row">
+                    <span class="label">Username:</span>
+                    <span class="value">{{ session['username'] }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Role:</span>
+                    <span class="value">Tourist</span>
+                </div>
+            </div>
+
+            <!-- Action Section -->
+            <div class="action-section">
+                <h2>What would you like to do?</h2>
+                
+                <div class="action-cards">
+                    <!-- Find Guides Card -->
+                    <div class="action-card">
+                        <div class="card-icon">🗺️</div>
+                        <h3>Find Local Guides</h3>
+                        <p>Browse and connect with verified local guides in your destination</p>
+                        <a href="{{ url_for('guides_list') }}" class="card-btn">Find Guides</a>
+                    </div>
+
+                    <!-- My Bookings Card -->
+                    <div class="action-card">
+                        <div class="card-icon">📅</div>
+                        <h3>My Bookings</h3>
+                        <p>View your tour bookings and manage reservations</p>
+                        <a href="{{ url_for('tourist_bookings') }}" class="card-btn">View Bookings</a>
+                    </div>
+
+                    <!-- Edit Profile Card - NOW WORKING -->
+                    <div class="action-card">
+                        <div class="card-icon">👤</div>
+                        <h3>Edit Profile</h3>
+                        <p>Update your profile and contact information</p>
+                        <a href="{{ url_for('tourist_edit_profile') }}" class="card-btn">Edit Profile</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 TripSaathi. All rights reserved.</p>
+    </footer>
+</body>
+</html>

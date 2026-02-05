@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guide Dashboard - TripSaathi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <span class="logo">📍 TripSaathi</span>
+            </div>
+            <div class="nav-right">
+                <span class="user-name">Welcome, {{ session['full_name'] }}!</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="dashboard-box">
+            
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <h1>🗺️ Guide Dashboard</h1>
+                <p class="subtitle">Manage your profile and connect with tourists</p>
+            </div>
+
+            <!-- Profile Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-value">{{ guide.rating if guide.rating else '0.0' }}</div>
+                    <div class="stat-label">Rating</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-value">{{ guide.total_reviews if guide.total_reviews else '0' }}</div>
+                    <div class="stat-label">Reviews</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📍</div>
+                    <div class="stat-value">{{ guide.city if guide.city else 'N/A' }}</div>
+                    <div class="stat-label">City</div>
+                </div>
+            </div>
+
+            <!-- Profile Info Card -->
+            <div class="info-card">
+                <h3>Your Profile Information</h3>
+                
+                <div class="info-row">
+                    <span class="label">Full Name:</span>
+                    <span class="value">{{ guide.full_name }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Username:</span>
+                    <span class="value">{{ guide.username }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Email:</span>
+                    <span class="value">{{ guide.email }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Phone:</span>
+                    <span class="value">{{ guide.phone if guide.phone else 'Not provided' }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">City:</span>
+                    <span class="value">{{ guide.city if guide.city else 'Not set' }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Languages:</span>
+                    <span class="value">{{ guide.languages if guide.languages else 'Not set' }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Experience:</span>
+                    <span class="value">{{ guide.experience if guide.experience else 'Not set' }}</span>
+                </div>
+            </div>
+
+            <!-- Bio Section -->
+            <div class="bio-card">
+                <h3>About Me</h3>
+                {% if guide.bio %}
+                <p>{{ guide.bio }}</p>
+                {% else %}
+                <p class="no-bio">You haven't added a bio yet. Add one to let tourists know more about you!</p>
+                {% endif %}
+            </div>
+
+            <!-- Action Section -->
+            <div class="action-section">
+                <h2>Quick Actions</h2>
+                
+                <div class="action-cards">
+                    <!-- My Bookings Card -->
+                    <div class="action-card">
+                        <div class="card-icon">📅</div>
+                        <h3>My Bookings</h3>
+                        <p>View and manage tour requests from tourists</p>
+                        <a href="{{ url_for('guide_bookings') }}" class="card-btn">View Bookings</a>
+                    </div>
+
+                    <!-- Edit Profile Card - NOW WORKING -->
+                    <div class="action-card">
+                        <div class="card-icon">✏️</div>
+                        <h3>Edit Profile</h3>
+                        <p>Update your profile information, bio, and availability</p>
+                        <a href="{{ url_for('guide_edit_profile') }}" class="card-btn">Edit Profile</a>
+                    </div>
+
+                    <!-- Reviews Card -->
+                    <div class="action-card">
+                        <div class="card-icon">⭐</div>
+                        <h3>Reviews</h3>
+                        <p>Read reviews and feedback from tourists</p>
+                        <a href="{{ url_for('guide_reviews') }}" class="card-btn">View Reviews</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 TripSaathi. All rights reserved.</p>
+    </footer>
+</body>
+</html>

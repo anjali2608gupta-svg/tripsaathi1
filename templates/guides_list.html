@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Find Guides - TripSaathi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='guides.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="{{ url_for('tourist_dashboard') }}" class="logo">📍 TripSaathi</a>
+            </div>
+            <div class="nav-right">
+                <span class="user-name">{{ session['full_name'] }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        
+        <!-- Header Section -->
+        <div class="header-section">
+            <h1>🗺️ Find Local Guides</h1>
+            <p class="subtitle">Connect with verified guides in your destination</p>
+        </div>
+
+        <!-- Guides Count -->
+        <div class="guides-count">
+            <p>Showing {{ guides|length }} guides available</p>
+        </div>
+
+        <!-- Guides Grid -->
+        {% if guides %}
+        <div class="guides-grid">
+            {% for guide in guides %}
+            <div class="guide-card">
+                
+                <!-- Guide Avatar -->
+                <div class="guide-avatar">
+                    {{ guide.full_name[0] }}
+                </div>
+
+                <!-- Guide Info -->
+                <div class="guide-info">
+                    <h3 class="guide-name">{{ guide.full_name }}</h3>
+                    
+                    <!-- City -->
+                    <div class="info-item">
+                        <span class="icon">📍</span>
+                        <span class="text">{{ guide.city }}</span>
+                    </div>
+
+                    <!-- Languages -->
+                    {% if guide.languages %}
+                    <div class="info-item">
+                        <span class="icon">💬</span>
+                        <span class="text">{{ guide.languages }}</span>
+                    </div>
+                    {% endif %}
+
+                    <!-- Experience -->
+                    {% if guide.experience %}
+                    <div class="info-item">
+                        <span class="icon">🎯</span>
+                        <span class="text">{{ guide.experience }}</span>
+                    </div>
+                    {% endif %}
+
+                    <!-- RATING & REVIEWS - NEW SECTION -->
+                    {% if guide.rating and guide.rating > 0 %}
+                    <div class="rating-box">
+                        <span class="stars">⭐ {{ guide.rating }}</span>
+                        <span class="rating-text">({{ guide.total_reviews or 0 }} reviews)</span>
+                    </div>
+                    
+                    <!-- Read Reviews Button -->
+                    {% if guide.total_reviews and guide.total_reviews > 0 %}
+                    <a href="{{ url_for('view_guide_reviews', guide_id=guide.id) }}" class="reviews-btn">
+                        📝 Read Reviews
+                    </a>
+                    {% endif %}
+                    
+                    {% else %}
+                    <div class="no-reviews-box">
+                        ⭐ No reviews yet
+                    </div>
+                    {% endif %}
+
+                    <!-- Price -->
+                    {% if guide.price_per_person %}
+                    <div class="info-item">
+                        <span class="icon">💰</span>
+                        <span class="text">₹{{ guide.price_per_person }}/person</span>
+                    </div>
+                    {% endif %}
+
+                    <!-- Bio -->
+                    {% if guide.bio %}
+                    <div class="guide-bio">
+                        <p>{{ guide.bio[:100] }}{% if guide.bio|length > 100 %}...{% endif %}</p>
+                    </div>
+                    {% endif %}
+
+                    <!-- Contact Section -->
+                    <div class="contact-section">
+                        <!-- Email -->
+                        <div class="contact-item">
+                            <span class="icon">📧</span>
+                            <span class="text">{{ guide.email }}</span>
+                        </div>
+
+                        <!-- Phone -->
+                        {% if guide.phone %}
+                        <div class="contact-item">
+                            <span class="icon">📱</span>
+                            <span class="text">{{ guide.phone }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Contact Actions -->
+                    <div class="contact-actions">
+                        <!-- Call Button -->
+                        {% if guide.phone %}
+                        <a href="tel:{{ guide.phone }}" class="action-btn call-btn">
+                            📞 Call
+                        </a>
+                        {% endif %}
+
+                        <!-- WhatsApp Button -->
+                        {% if guide.phone %}
+                        <a href="https://wa.me/91{{ guide.phone }}" class="action-btn whatsapp-btn" target="_blank">
+                            💬 WhatsApp
+                        </a>
+                        {% endif %}
+                    </div>
+
+                    <!-- Book Now Button -->
+                    <a href="{{ url_for('booking_form', guide_id=guide.id) }}" class="book-now-btn">
+                        🎫 Book Now
+                    </a>
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <!-- No Guides Found -->
+        <div class="no-guides">
+            <div class="empty-icon">🔍</div>
+            <h2>No Guides Found</h2>
+            <p>There are no guides available at the moment. Please check back later!</p>
+            <a href="{{ url_for('tourist_dashboard') }}" class="back-btn">Back to Dashboard</a>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 TripSaathi. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,133 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+/* Login Box */
+.login-box {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+/* Logo */
+.logo {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+/* Brand Name (TripSaathi) */
+h1 {
+    color: #667eea;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+/* Login Heading */
+h2 {
+    color: #333;
+    font-size: 24px;
+    margin: 20px 0 30px 0;
+}
+
+/* Form Styling */
+form {
+    text-align: left;
+}
+
+/* Input Group (Icon + Input Field) */
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+/* Icon Styling */
+.input-group .icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #999;
+}
+
+/* Input Fields */
+.input-group input {
+    width: 100%;
+    padding: 12px 12px 12px 45px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.input-group input:focus {
+    border-color: #667eea;
+    outline: none;
+}
+
+/* Forgot Password */
+.forgot-pass {
+    text-align: right;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.forgot-pass a {
+    color: #667eea;
+    text-decoration: none;
+}
+
+.forgot-pass a:hover {
+    text-decoration: underline;
+}
+
+/* Login Button */
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #764ba2, #667eea);
+}
+
+/* Register Link */
+.register {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+.register a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.register a:hover {
+    text-decoration: underline;
+}
